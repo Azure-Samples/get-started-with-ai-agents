@@ -23,6 +23,18 @@ Check the [Azure Products by Region](https://azure.microsoft.com/explore/global-
 > [!IMPORTANT]
 > The template enables continuous evaluation with the `builtin.violence` risk and safety evaluator. This evaluator is supported only when the Microsoft Foundry project is in **East US 2, North Central US, France Central, Sweden Central, Switzerland West, Germany West Central, or Australia East**. In other regions, the application can deploy, but its safety evaluation runs fail. Of the regions offered by this template, **East US 2** and **Sweden Central** support the default evaluator.
 
+### Install and verify the Bicep CLI
+
+`azd up` compiles every file under `infra/*.bicep`. To avoid network downloads during deployment, make sure the Bicep CLI is already available on your machine (or Codespace) through the Azure CLI:
+
+```bash
+az bicep install   # or az bicep upgrade
+az bicep version   # verify installation
+```
+
+If you prefer to use the standalone `bicep` binary, place it on your `PATH` before running `azd up`.
+
+
 ### **Important Note for PowerShell Users**
 
 If you encounter issues running PowerShell scripts due to the policy of not being digitally signed, you can temporarily adjust the `ExecutionPolicy` by running the following command in an elevated PowerShell session:
